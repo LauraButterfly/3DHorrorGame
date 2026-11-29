@@ -42,6 +42,7 @@ public class MonsterMovement : MonoBehaviour
 
     // Player detection
     public float detectionDistance = 12f;
+    public RoomZone TargetRoom => roomState; //melissa added this 
 
     // room zone area
     public Transform[] bedroom1;
