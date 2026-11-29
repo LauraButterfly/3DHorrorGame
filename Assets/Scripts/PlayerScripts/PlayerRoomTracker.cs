@@ -1,5 +1,5 @@
 using UnityEngine;
-
+//melissa code
 public class PlayerRoomTracker : MonoBehaviour
 {
     [System.Serializable]
@@ -13,18 +13,43 @@ public class PlayerRoomTracker : MonoBehaviour
     public RoomZone? CurrentRoom { get; private set; }
 
     private void Update(){
-        CurrentRoom = FindRoom(transform.position);
+        RoomZone? found = FindRoom(transform.position);
+        if (found != CurrentRoom)   {
+            CurrentRoom = found;
+            Debug.Log("Player room: " + (found.HasValue ? found.Value.ToString() : "none"));
+        }
     }
 
     private RoomZone? FindRoom(Vector3 pos)
     {
+        RoomZone? best = null;
+        float bestDist = float.MaxValue;
+
         foreach (Zone z in zones){
             Vector3 c = z.area.position;
-            Vector3 s = z.area.localScale;
+            Vector3 s = z.area.lossyScale;
 
             if (Mathf.Abs(pos.x - c.x) <= s.x / 2f && Mathf.Abs(pos.z - c.z) <= s.z / 2f)
                 return z.room;
         }
         return null;
+    }
+
+    public float DistanceToRoom(RoomZone room, Vector3 pos){
+        float best = float.MaxValue;
+
+        foreach (Zone z in zones){
+            if (z.room != room || z.area == null) continue;
+
+            Vector3 c = z.area.position;
+            Vector3 s = z.area.lossyScale;
+
+            float dx = Mathf.Max(Mathf.Abs(pos.x - c.x) - s.x / 2f, 0f);
+            float dz = Mathf.Max(Mathf.Abs(pos.z - c.z) - s.z / 2f, 0f);
+            float d = Mathf.Sqrt(dx * dx + dz * dz);
+
+            if (d < best) best = d;
+        }  
+        return best;
     }
 }
