@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Cinemachine;
 // Basic player movement
 // Melissa coded
 
@@ -17,6 +18,7 @@ public class PlayerMovement : MonoBehaviour
 
 
     public CharacterController controller;
+    [SerializeField] private CinemachineInputAxisController[] lookController;
     public Transform cameraTransform;
     //private Animator animator;
     private Vector2 moveInput;
@@ -36,15 +38,20 @@ public class PlayerMovement : MonoBehaviour
         //animator = GetComponentInChildren<Animator>();
         if (cameraTransform == null && Camera.main != null)
             cameraTransform = Camera.main.transform;
+        if (lookController == null || lookController.Length == 0)
+            lookController = FindObjectsByType<CinemachineInputAxisController>(FindObjectsInactive.Include, FindObjectsSortMode.None);
     }
 
 
     void Update(){
-        //future pause controller here
-        if (isHiding){
+        //pause controller here
+        foreach(var c in lookController)
+            c.enabled = !PauseController.IsGamePaused;
+        if (isHiding || PauseController.IsGamePaused){
             return;
         }
 
+        controller.enabled = !PauseController.IsGamePaused;
 
         //camera slows down without normalizing these values:
         Vector3 forward = cameraTransform.forward;
