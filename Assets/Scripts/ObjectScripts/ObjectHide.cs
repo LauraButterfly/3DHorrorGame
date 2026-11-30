@@ -8,7 +8,9 @@ public class ObjectHide : MonoBehaviour, IInteractable
 {
     [SerializeField] private PlayerMovement player;
     [SerializeField] private CinemachineCamera hideCam;
-
+    [SerializeField] GameObject prompt;
+    
+    public void SetPromptVisible(bool visible) => prompt.SetActive(visible);
 
     //to make the player not visible when in first person view
     private Renderer[] playerRender;
@@ -22,6 +24,10 @@ public class ObjectHide : MonoBehaviour, IInteractable
         playerRender = player.GetComponentsInChildren<Renderer>();
     }
 
+    void LateUpdate(){
+        if(!prompt.activeSelf) return;
+        prompt.transform.rotation = Camera.main.transform.rotation;
+    }
 
     //when player holds e
     public void Interact(){
@@ -44,6 +50,7 @@ public class ObjectHide : MonoBehaviour, IInteractable
         player.setHiding(true);
         SetVisible(false);
         hideCam.Priority = 10;
+        SetPromptVisible(false);
     }
 
 
@@ -52,6 +59,7 @@ public class ObjectHide : MonoBehaviour, IInteractable
         player.setHiding(false);
         SetVisible(true);
         hideCam.Priority = 0;
+        SetPromptVisible(true);
     }
 
 

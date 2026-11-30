@@ -5,15 +5,6 @@ using UnityEngine.InputSystem;
 public class InteractionDetector : MonoBehaviour
 {
     private IInteractable interactableRange = null;
-    public GameObject interactionIcon;
-
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        interactionIcon.SetActive(false);
-    }
-
 
     //when player presses e
     public void OnInteract(InputAction.CallbackContext context){
@@ -26,8 +17,9 @@ public class InteractionDetector : MonoBehaviour
     //when player enters the radius of an interactable object
     private void OnTriggerEnter(Collider obj){
         if(obj.TryGetComponent(out IInteractable interactable) && interactable.CanInteract()){
+            interactableRange?.SetPromptVisible(false);
             interactableRange = interactable;
-            interactionIcon.SetActive(true);
+            interactable.SetPromptVisible(true);
         }
     }
 
@@ -35,8 +27,8 @@ public class InteractionDetector : MonoBehaviour
     //when player leaves radius of interactable object
     private void OnTriggerExit(Collider obj){
         if(obj.TryGetComponent(out IInteractable interactable) && interactable == interactableRange){
+            interactable.SetPromptVisible(false);
             interactableRange = null;
-            interactionIcon.SetActive(false);
         }
     }
 }

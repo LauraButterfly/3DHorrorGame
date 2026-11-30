@@ -7,21 +7,26 @@ public static class GameController{
     public static int lives = 3;
     public static void loseLife(){
         lives = lives - 1;
+        hasKey1 = false;
+        hasKey2 = false;
+        hasKey3 = false;
     }
 
     public static bool hasKey1 {get; private set; } = false;
-    public static void getKey1 (bool accquired){
-        hasKey1 = accquired;
-    }
-
     public static bool hasKey2 {get; private set; } = false;
-    public static void getKey2 (bool accquired){
-        hasKey1 = accquired;
-    }
-
     public static bool hasKey3 {get; private set; } = false;
-    public static void getKey3 (bool accquired){
-        hasKey1 = accquired;
+    
+    public static void getKey (bool accquired, int keyId){
+        switch(keyId){
+            case 1: 
+                hasKey1 = accquired;
+                break;
+            case 2:
+                hasKey2 = accquired;
+                break;
+            case 3:
+                hasKey3 = accquired;
+                break;
+        }
     }
-
 }

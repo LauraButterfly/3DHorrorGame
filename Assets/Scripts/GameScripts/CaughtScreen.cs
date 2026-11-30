@@ -20,5 +20,6 @@ public class CaughtScreen : MonoBehaviour
         PauseController.SetPause(false);
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         GameController.loseLife(); //will need ot add more logic behind this later
+        print(GameController.lives);
     }
 }
