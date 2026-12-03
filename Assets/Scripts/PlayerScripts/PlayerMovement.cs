@@ -32,6 +32,7 @@ public class PlayerMovement : MonoBehaviour
 
 
     private bool isHiding;
+    private bool inPuzzle;
    
     void Awake() {
         controller = GetComponent<CharacterController>();
@@ -47,7 +48,7 @@ public class PlayerMovement : MonoBehaviour
         //pause controller here
         foreach(var c in lookController)
             c.enabled = !PauseController.IsGamePaused;
-        if (isHiding || PauseController.IsGamePaused){
+        if (isHiding || PauseController.IsGamePaused || inPuzzle){
             return;
         }
 
@@ -142,6 +143,14 @@ public class PlayerMovement : MonoBehaviour
 
     public void setHiding(bool status){
         isHiding = status;
+    }
+
+    public bool GetPuzzleStatus(){
+        return inPuzzle;
+    }
+
+    public void SetPuzzleStatus(bool status){
+        inPuzzle = status;
     }
 }
 
