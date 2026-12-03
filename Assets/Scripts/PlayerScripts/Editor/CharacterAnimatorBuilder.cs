@@ -6,13 +6,6 @@ using UnityEngine;
 
 // Builds an Animator Controller for each character from the clips in its FBX.
 // Runs once automatically (only if the controller doesn't exist yet).
-// To rebuild after re-exporting from Blender: Tools > Characters > Rebuild Animator Controllers
-//
-// Parameters your movement script sets:
-//   Speed    (float) horizontal speed in m/s. Blends Idle -> Walk -> Run (or Crouch Idle -> Crouch Walk)
-//   Crouch   (bool)  true while crouching
-//   Grounded (bool)  true while standing on the ground (default true)
-//   Jump     (trigger) fire when the jump starts
 [InitializeOnLoad]
 public static class CharacterAnimatorBuilder
 {
