@@ -35,6 +35,8 @@ public class PlayerMovement : MonoBehaviour
     private bool inPuzzle;
    
     void Awake() {
+        Cursor.lockState = CursorLockMode.Confined;
+        Cursor.visible = true;
         controller = GetComponent<CharacterController>();
         //animator = GetComponentInChildren<Animator>();
         if (cameraTransform == null && Camera.main != null)
