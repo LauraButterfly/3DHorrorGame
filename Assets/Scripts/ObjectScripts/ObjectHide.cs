@@ -64,9 +64,19 @@ public class ObjectHide : MonoBehaviour, IInteractable
 
 
     //set the visibility of each child of player, so it still exists just not visible
+    //remembers which renderers were visible before hiding, so hidden parts (like the old capsule) stay hidden
+    private bool[] wasVisible;
+
     private void SetVisible(bool status){
-        foreach (Renderer r in playerRender){
-            r.enabled = status;
+        if (!status){
+            wasVisible = new bool[playerRender.Length];
+            for (int i = 0; i < playerRender.Length; i++){
+                wasVisible[i] = playerRender[i].enabled;
+                playerRender[i].enabled = false;
+            }
+        } else if (wasVisible != null){
+            for (int i = 0; i < playerRender.Length; i++)
+                playerRender[i].enabled = wasVisible[i];
         }
     }
 }

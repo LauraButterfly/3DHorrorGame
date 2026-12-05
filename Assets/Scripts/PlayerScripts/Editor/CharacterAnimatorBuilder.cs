@@ -13,8 +13,8 @@ public static class CharacterAnimatorBuilder
     static readonly string[] Characters = { "HelloKitty", "Pochacco" };
 
     // Speeds (m/s) at which each clip's feet match the ground without sliding
-    const float WalkSpeed = 0.25f;
-    const float RunSpeed = 0.88f;
+    const float WalkSpeed = 2f;   // matches PlayerMovement.speed
+    const float RunSpeed = 4f;    // matches PlayerMovement.sprintSpeed
     const float CrouchWalkSpeed = 0.15f;
 
     static CharacterAnimatorBuilder()
@@ -54,6 +54,17 @@ public static class CharacterAnimatorBuilder
         return t;
     }
 
+    // Empties a controller (layers, parameters, states, blend trees) but keeps the asset file
+    static void Clear(AnimatorController ac, string path)
+    {
+        ac.layers = new AnimatorControllerLayer[0];
+        ac.parameters = new AnimatorControllerParameter[0];
+        foreach (var sub in AssetDatabase.LoadAllAssetsAtPath(path))
+            if (sub != null && sub != ac)
+                Object.DestroyImmediate(sub, true);
+        ac.AddLayer("Base Layer");
+    }
+
     static void Build(string character)
     {
         string fbx = $"Assets/Characters/{character}.fbx";
@@ -63,8 +74,12 @@ public static class CharacterAnimatorBuilder
             AssetDatabase.CreateFolder("Assets/Characters", "Animation");
 
         string path = $"{Folder}/{character}.controller";
-        AssetDatabase.DeleteAsset(path);
-        var ac = AnimatorController.CreateAnimatorControllerAtPath(path);
+        // Rebuild into the existing file instead of deleting it, so Animators that use it stay linked
+        var ac = AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
+        if (ac == null)
+            ac = AnimatorController.CreateAnimatorControllerAtPath(path);
+        else
+            Clear(ac, path);
 
         ac.AddParameter("Speed", AnimatorControllerParameterType.Float);
         ac.AddParameter("Crouch", AnimatorControllerParameterType.Bool);

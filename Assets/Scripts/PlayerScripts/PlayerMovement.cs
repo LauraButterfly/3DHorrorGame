@@ -20,7 +20,8 @@ public class PlayerMovement : MonoBehaviour
     public CharacterController controller;
     [SerializeField] private CinemachineInputAxisController[] lookController;
     public Transform cameraTransform;
-    //private Animator animator;
+    [SerializeField] private GameObject[] characters; // drag HelloKitty + Pochacco in here
+    private Animator animator;
     private Vector2 moveInput;
     [SerializeField] private PlayerStamina stamina;
 
@@ -35,7 +36,13 @@ public class PlayerMovement : MonoBehaviour
    
     void Awake() {
         controller = GetComponent<CharacterController>();
-        //animator = GetComponentInChildren<Animator>();
+        //pick a random character, hide the others
+        if (characters != null && characters.Length > 0){
+            int pick = Random.Range(0, characters.Length);
+            for (int i = 0; i < characters.Length; i++)
+                characters[i].SetActive(i == pick);
+            animator = characters[pick].GetComponent<Animator>();
+        }
         if (cameraTransform == null && Camera.main != null)
             cameraTransform = Camera.main.transform;
         if (lookController == null || lookController.Length == 0)
@@ -90,7 +97,12 @@ public class PlayerMovement : MonoBehaviour
         controller.Move(velocity * Time.deltaTime);
 
 
-        //future animator here
+        //tell the animator how fast we move and if we're on the ground
+        if (animator != null){
+            Vector3 flat = new Vector3(velocity.x, 0f, velocity.z);
+            animator.SetFloat("Speed", flat.magnitude, 0.1f, Time.deltaTime);
+            animator.SetBool("Grounded", controller.isGrounded);
+        }
     }
 
 
@@ -126,6 +138,7 @@ public class PlayerMovement : MonoBehaviour
         if(context.performed && controller.isGrounded && stamina.currentStamina >= stamina.jump){
             verticalVelocity = Mathf.Sqrt(jumpPower * -2f * gravity);
             stamina.Jump();
+            if (animator != null) animator.SetTrigger("Jump");
        }
     }
 
