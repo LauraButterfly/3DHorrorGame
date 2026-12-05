@@ -32,8 +32,11 @@ public class PlayerMovement : MonoBehaviour
 
 
     private bool isHiding;
+    private bool inPuzzle;
    
     void Awake() {
+        //Cursor.lockState = CursorLockMode.Confined;
+        Cursor.visible = true;
         controller = GetComponent<CharacterController>();
         //animator = GetComponentInChildren<Animator>();
         if (cameraTransform == null && Camera.main != null)
@@ -47,7 +50,7 @@ public class PlayerMovement : MonoBehaviour
         //pause controller here
         foreach(var c in lookController)
             c.enabled = !PauseController.IsGamePaused;
-        if (isHiding || PauseController.IsGamePaused){
+        if (isHiding || PauseController.IsGamePaused || inPuzzle){
             return;
         }
 
@@ -142,6 +145,14 @@ public class PlayerMovement : MonoBehaviour
 
     public void setHiding(bool status){
         isHiding = status;
+    }
+
+    public bool GetPuzzleStatus(){
+        return inPuzzle;
+    }
+
+    public void SetPuzzleStatus(bool status){
+        inPuzzle = status;
     }
 }
 
