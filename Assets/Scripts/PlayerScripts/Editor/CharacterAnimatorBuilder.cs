@@ -13,8 +13,8 @@ public static class CharacterAnimatorBuilder
     static readonly string[] Characters = { "HelloKitty", "Pochacco" };
 
     // Speeds (m/s) at which each clip's feet match the ground without sliding
-    const float WalkSpeed = 0.25f;
-    const float RunSpeed = 0.88f;
+    const float WalkSpeed = 2f;   // matches PlayerMovement.speed
+    const float RunSpeed = 4f;    // matches PlayerMovement.sprintSpeed
     const float CrouchWalkSpeed = 0.15f;
 
     static CharacterAnimatorBuilder()
