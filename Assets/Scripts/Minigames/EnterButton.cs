@@ -1,0 +1,28 @@
+using UnityEngine;
+using TMPro;
+
+public class EnterButton : MonoBehaviour
+{
+    [SerializeField] GameObject safeUI;
+    [SerializeField] private TMP_Text codeDisplay;
+    private string answer = "257";
+    public ObjectKey key;
+    private Vector3 SpawnLoc = new Vector3(1.572f, 0f, 14.451f);
+
+    public ObjectSafe safe;
+
+    public void PressEnter()
+    {
+        if (codeDisplay.text == answer)
+        {
+            codeDisplay.text = "UNLOCK";
+            key.transform.position = SpawnLoc;
+            safe.solved = true;
+        }
+        else
+        {
+            codeDisplay.text = "ERROR";
+        }
+        
+    }
+}

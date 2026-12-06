@@ -5,7 +5,7 @@ public class ObjectSafe : MonoBehaviour, IInteractable
     [SerializeField] GameObject prompt;
     [SerializeField] GameObject safeUI;
 
-    [SerializeField] GameObject codeDisplay;
+    public bool solved = false;
 
     string key = "257";
 
@@ -24,18 +24,11 @@ public class ObjectSafe : MonoBehaviour, IInteractable
 
         // Pause gameplay
         PauseController.SetPause(true);
-
-        // Show/unlock mouse cursor for UI
-        Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.None;
     }
 
     public bool CanInteract()
     {
-        if (PauseController.IsGamePaused)
-            return false;
-
-        return true;
+        return !PauseController.IsGamePaused && !solved;
     }
 
     void LateUpdate()
@@ -45,10 +38,4 @@ public class ObjectSafe : MonoBehaviour, IInteractable
 
         prompt.transform.rotation = Camera.main.transform.rotation;
     }
-
-    // Close window 
-
-    // Success spawn key
-
-    // checkinput
 }

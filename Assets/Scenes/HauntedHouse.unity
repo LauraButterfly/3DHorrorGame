@@ -1165,7 +1165,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: code1 = 2 code2 = 3x + 1 code 3 = x + y
+  m_text: code1 = 2 code2 = 2x + 1 code 3 = x + y inputcode = ***
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6289,6 +6289,7 @@ GameObject:
   - component: {fileID: 490605712}
   - component: {fileID: 490605711}
   - component: {fileID: 490605710}
+  - component: {fileID: 490605713}
   m_Layer: 5
   m_Name: Button7
   m_TagString: Untagged
@@ -6358,7 +6359,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 490605711}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 490605713}
+        m_TargetAssemblyTypeName: NumButton, Assembly-CSharp
+        m_MethodName: PressNumber
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 7
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &490605711
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6397,6 +6410,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 490605708}
   m_CullTransparentMesh: 1
+--- !u!114 &490605713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 490605708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b54f2a7c018c4e8db776603f2ae423b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NumButton
+  codeDisplay: {fileID: 1202560317}
 --- !u!1 &491048599
 GameObject:
   m_ObjectHideFlags: 0
@@ -10191,6 +10217,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   prompt: {fileID: 855822820}
   safeUI: {fileID: 1606064655}
+  solved: 0
 --- !u!65 &745299445
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -17708,6 +17735,7 @@ GameObject:
   - component: {fileID: 1300493216}
   - component: {fileID: 1300493215}
   - component: {fileID: 1300493214}
+  - component: {fileID: 1300493217}
   m_Layer: 5
   m_Name: ButtonExit
   m_TagString: Untagged
@@ -17777,7 +17805,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1300493215}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1300493217}
+        m_TargetAssemblyTypeName: ExitButton, Assembly-CSharp
+        m_MethodName: PressExit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1300493215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17816,6 +17856,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1300493212}
   m_CullTransparentMesh: 1
+--- !u!114 &1300493217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1300493212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0478eefbba3c74e048868b3fcdc41845, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExitButton
+  safeUI: {fileID: 1606064655}
+  codeDisplay: {fileID: 1202560317}
 --- !u!1 &1301546311
 GameObject:
   m_ObjectHideFlags: 0
@@ -18339,7 +18393,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b54f2a7c018c4e8db776603f2ae423b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NumButton
-  codeDisplay: {fileID: 0}
+  codeDisplay: {fileID: 1202560317}
 --- !u!1 &1332939245
 GameObject:
   m_ObjectHideFlags: 0
@@ -18352,6 +18406,7 @@ GameObject:
   - component: {fileID: 1332939249}
   - component: {fileID: 1332939248}
   - component: {fileID: 1332939247}
+  - component: {fileID: 1332939250}
   m_Layer: 5
   m_Name: Button8
   m_TagString: Untagged
@@ -18421,7 +18476,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1332939248}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1332939250}
+        m_TargetAssemblyTypeName: NumButton, Assembly-CSharp
+        m_MethodName: PressNumber
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 8
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1332939248
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18460,6 +18527,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1332939245}
   m_CullTransparentMesh: 1
+--- !u!114 &1332939250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1332939245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b54f2a7c018c4e8db776603f2ae423b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NumButton
+  codeDisplay: {fileID: 1202560317}
 --- !u!1001 &1333948758
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21837,7 +21917,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1606064656
 RectTransform:
   m_ObjectHideFlags: 0
@@ -23143,7 +23223,7 @@ Transform:
   m_GameObject: {fileID: 1671316561}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.2, y: -0.971, z: 17.71}
+  m_LocalPosition: {x: -6.42, y: -0.971, z: 17.71}
   m_LocalScale: {x: 0.1, y: 0.02, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -26958,6 +27038,7 @@ GameObject:
   - component: {fileID: 1954144733}
   - component: {fileID: 1954144732}
   - component: {fileID: 1954144731}
+  - component: {fileID: 1954144734}
   m_Layer: 5
   m_Name: ButtonEnter
   m_TagString: Untagged
@@ -27027,7 +27108,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1954144732}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1954144734}
+        m_TargetAssemblyTypeName: EnterButton, Assembly-CSharp
+        m_MethodName: PressEnter
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1954144732
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27066,6 +27159,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1954144729}
   m_CullTransparentMesh: 1
+--- !u!114 &1954144734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1954144729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67dd87b6b7fd42ac9f1dc2f400cfe3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  safeUI: {fileID: 1606064655}
+  codeDisplay: {fileID: 1202560317}
+  key: {fileID: 1671316563}
+  safe: {fileID: 745299444}
 --- !u!1 &1955264257
 GameObject:
   m_ObjectHideFlags: 0
@@ -27344,6 +27453,7 @@ GameObject:
   - component: {fileID: 1958693262}
   - component: {fileID: 1958693261}
   - component: {fileID: 1958693260}
+  - component: {fileID: 1958693263}
   m_Layer: 5
   m_Name: Button9
   m_TagString: Untagged
@@ -27413,7 +27523,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1958693261}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1958693263}
+        m_TargetAssemblyTypeName: NumButton, Assembly-CSharp
+        m_MethodName: PressNumber
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 9
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1958693261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27452,6 +27574,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1958693258}
   m_CullTransparentMesh: 1
+--- !u!114 &1958693263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1958693258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b54f2a7c018c4e8db776603f2ae423b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NumButton
+  codeDisplay: {fileID: 1202560317}
 --- !u!1001 &1959851759
 PrefabInstance:
   m_ObjectHideFlags: 0
