@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
-
+// Roomzone allow the monster to choose a random valid spot in the room to move to
 public enum RoomZone
     {
         Bedroom1,
@@ -20,28 +20,13 @@ public class MonsterMovement : MonoBehaviour
     public enum MonsterState
     {
         Idle,
-        Walk,
-        Sprint,
-        Suspicious,
-        Chase
+        Walk
     }
 
     // Define Speeds
     public float walkSpeed = 2f;
-    public float sprintSpeed = 5f;
-    public float suspiciousSpeed = 1.5f;
-    public float chaseSpeed = 6f;
+    public float IdleTime = 2f;
 
-    // Idle wait time
-    public float minIdleTime = 2f;
-    public float maxIdleTime = 6f;
-
-    // Suspisious boundaries
-    public float suspiciousDistance = 8f;
-    public float suspiciousDuration = 5f;
-
-    // Player detection
-    public float detectionDistance = 12f;
     public RoomZone TargetRoom => roomState; //melissa added this 
 
     // room zone area
@@ -53,9 +38,10 @@ public class MonsterMovement : MonoBehaviour
     public Transform[] livingroom;
     public Transform[] diningroom;
 
+    // indexable list of the room zones
     RoomZone[] rooms = {RoomZone.Bedroom1, RoomZone.Bedroom2, RoomZone.Bathroom1, RoomZone.Bathroom2, RoomZone.Kitchen, RoomZone.LivingRoom, RoomZone.DiningRoom};
 
-    public MonsterState monsterState;
+    private MonsterState monsterState;
 
     private NavMeshAgent agent;
     private Coroutine pauseCoroutine;
@@ -78,73 +64,46 @@ public class MonsterMovement : MonoBehaviour
 
     void Update()
     {
+        if (PauseController.IsGamePaused)
+        {
+            agent.isStopped = true;
+            animator.SetFloat("Speed", 0f);
+            return;         
+        }
         animator.SetFloat("Speed", agent.velocity.magnitude);
-        
+
         if (pauseCoroutine != null)
         {
             return;
         }
 
+        agent.isStopped = false;
+
         switch (monsterState)
         {
             case MonsterState.Idle:
-                HandleIdle();
+                MonsterStall(IdleTime);
                 break;
 
             case MonsterState.Walk:
 
                 if (!hasDestination)
                 {
-                    HandleWalk();
+                    agent.speed = walkSpeed;
+                    int roll = Random.Range(0, rooms.Length);
+                    roomState = rooms[roll];
+                    hasDestination = agent.SetDestination(GetRandomPositionForRoom(roomState));
                 }
                 else if (!agent.pathPending &&
                         agent.remainingDistance <= agent.stoppingDistance)
                 {
                     hasDestination = false;
-                    monsterState = ChooseNextState();
+                    monsterState = MonsterState.Idle;
                 }
 
                 break;
-
-            case MonsterState.Sprint:
-                HandleSprint();
-                break;
-
-            case MonsterState.Suspicious:
-                HandleSuspicious();
-                break;
-
-            case MonsterState.Chase:
-                HandleChase();
-                break;
         }
 
-    }
-
-    private MonsterState ChooseNextState()
-    {
-        float roll = Random.Range(0f, 1f);
-
-        if (roll < 0.3f)
-        {
-            return MonsterState.Idle;
-        }
-
-        return MonsterState.Walk;
-    }
-
-    void HandleIdle()
-    {
-        pauseCoroutine = StartCoroutine(PauseMovement());
-    }
-
-    void HandleWalk()
-    {
-        agent.isStopped = false;
-        agent.speed = walkSpeed;
-        int roll = Random.Range(0, rooms.Length);
-        roomState = rooms[roll];
-        hasDestination = agent.SetDestination(GetRandomPositionForRoom(roomState));
     }
 
     Vector3 GetRandomPositionForRoom(RoomZone room)
@@ -193,42 +152,41 @@ public class MonsterMovement : MonoBehaviour
         );
     }
 
-
-    void HandleSprint()
+    public Vector3 getMosterLoc()
     {
-        agent.isStopped = false;
-        agent.speed = sprintSpeed;
+        return transform.position;
     }
 
-    void HandleSuspicious()
+    public void MonsterStall(float duration)
     {
-        agent.isStopped = false;
-        agent.speed = suspiciousSpeed;
+        if (pauseCoroutine != null)
+        {
+            StopCoroutine(pauseCoroutine);
+        }
+
+        pauseCoroutine = StartCoroutine(MonsterIdle(duration));
     }
 
-    void HandleChase()
-    {
-        agent.isStopped = false;
-        agent.speed = chaseSpeed;
-    }
-
-    public IEnumerator PauseMovement()
+    private IEnumerator MonsterIdle(float duration)
     {
         agent.isStopped = true;
         agent.velocity = Vector3.zero;
 
-        float duration = Random.Range(minIdleTime, maxIdleTime);
+        //yield return new WaitForSeconds(duration);
+        float timer = 0f;
 
-        yield return new WaitForSeconds(duration);
+        while (timer < duration)
+        {
+            if (!PauseController.IsGamePaused)
+            {
+                timer += Time.deltaTime;
+            }
+
+            yield return null;
+        }
 
         pauseCoroutine = null;
-        monsterState = ChooseNextState();
-
-    }
-
-    public Vector3 getMosterLoc()
-    {
-        return transform.position;
+        monsterState = MonsterState.Walk;
     }
 
 }
