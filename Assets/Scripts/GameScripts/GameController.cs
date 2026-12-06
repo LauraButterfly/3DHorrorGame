@@ -41,4 +41,7 @@ public static class GameController{
                 break;
         }
     }
+
+    public static bool[] piecesCollected = new bool[3];
+
 }
