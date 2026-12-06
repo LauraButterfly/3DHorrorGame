@@ -1,7 +1,7 @@
 using UnityEngine;
 using Unity.Cinemachine;
 //Objects that player can interact and hide with
-//Melissa coded
+//Melissa & laura coded
 
 
 public class ObjectHide : MonoBehaviour, IInteractable

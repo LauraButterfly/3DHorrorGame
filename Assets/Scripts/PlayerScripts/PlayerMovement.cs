@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Cinemachine;
 // Basic player movement
-// Melissa coded
+// Melissa & laura coded
 
 
 public class PlayerMovement : MonoBehaviour
@@ -36,7 +36,7 @@ public class PlayerMovement : MonoBehaviour
     private bool inPuzzle;
    
     void Awake() {
-        Cursor.lockState = CursorLockMode.Confined;
+        //Cursor.lockState = CursorLockMode.Confined;
         Cursor.visible = true;
         controller = GetComponent<CharacterController>();
         //pick a random character, hide the others

@@ -90,9 +90,17 @@ public class ObjectPuzzle : MonoBehaviour, IInteractable
             p.gameObject.SetActive(GameController.piecesCollected[p.id] || p.placed);
     }
 
+    private bool[] wasVisible;
     private void SetVisible(bool status){
-        foreach (Renderer r in playerRender){
-            r.enabled = status;
+        if (!status){
+            wasVisible = new bool[playerRender.Length];
+            for (int i = 0; i < playerRender.Length; i++){
+                wasVisible[i] = playerRender[i].enabled;
+                playerRender[i].enabled = false;
+            }
+        } else if (wasVisible != null){
+            for (int i = 0; i < playerRender.Length; i++)
+                playerRender[i].enabled = wasVisible[i];
         }
     }
 
