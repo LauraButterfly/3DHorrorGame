@@ -11,7 +11,8 @@ public enum RoomZone
         Bathroom2,
         LivingRoom,
         Kitchen,
-        DiningRoom
+        DiningRoom,
+        Hallway
     }
 
 public class MonsterMovement : MonoBehaviour
@@ -37,9 +38,10 @@ public class MonsterMovement : MonoBehaviour
     public Transform[] kitchen;
     public Transform[] livingroom;
     public Transform[] diningroom;
+    public Transform[] hallway;
 
     // indexable list of the room zones
-    RoomZone[] rooms = {RoomZone.Bedroom1, RoomZone.Bedroom2, RoomZone.Bathroom1, RoomZone.Bathroom2, RoomZone.Kitchen, RoomZone.LivingRoom, RoomZone.DiningRoom};
+    RoomZone[] rooms = {RoomZone.Bedroom1, RoomZone.Bedroom2, RoomZone.Bathroom1, RoomZone.Bathroom2, RoomZone.Kitchen, RoomZone.LivingRoom, RoomZone.DiningRoom, RoomZone.Hallway};
 
     private MonsterState monsterState;
 
@@ -130,6 +132,9 @@ public class MonsterMovement : MonoBehaviour
 
             case RoomZone.Kitchen:
                 return choosePos(kitchen);
+                
+            case RoomZone.Hallway:
+                return choosePos(hallway);
         }
 
         return transform.position;
