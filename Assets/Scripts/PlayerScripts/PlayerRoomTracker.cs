@@ -13,14 +13,14 @@ public class PlayerRoomTracker : MonoBehaviour
     public RoomZone? CurrentRoom { get; private set; }
 
     private void Update(){
-        RoomZone? found = FindRoom(transform.position);
+        RoomZone? found = GetRoomAt(transform.position);
         if (found != CurrentRoom)   {
             CurrentRoom = found;
             Debug.Log("Player room: " + (found.HasValue ? found.Value.ToString() : "none"));
         }
     }
 
-    private RoomZone? FindRoom(Vector3 pos)
+    public RoomZone? GetRoomAt(Vector3 pos)
     {
         RoomZone? best = null;
         float bestDist = float.MaxValue;
