@@ -11,6 +11,7 @@ public class PlayerMonsterDetector : MonoBehaviour
     [SerializeField] private GameObject alertPanel;
     [SerializeField] private TMP_Text alertText;
     [SerializeField] private float timeToCatch = 5f;
+    [SerializeField] private float extendedTime = 10f;
 
     public UnityEvent onCaught;
 
@@ -52,7 +53,7 @@ public class PlayerMonsterDetector : MonoBehaviour
 
     private void StartWarning(){
         warningActive = true;
-        timeLeft = timeToCatch;
+        timeLeft = roomTracker.GetRoomAt(monster.getMosterLoc()) == RoomZone.Hallway ? extendedTime : timeToCatch;
         alertPanel.SetActive(true);
         monster.MonsterStall(timeToCatch);
     }

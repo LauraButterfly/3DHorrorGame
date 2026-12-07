@@ -66,7 +66,7 @@ public class ObjectPuzzle : MonoBehaviour, IInteractable
         player.SetPuzzleStatus(true);
         PuzzleCam.Priority = 10;
         playerLook.enabled = false;
-        SetPromptVisible(!solved);
+        SetPromptVisible(false);
         SetVisible(false);
         Cursor.lockState = CursorLockMode.Confined;
         Cursor.visible = true;
@@ -154,5 +154,18 @@ public class ObjectPuzzle : MonoBehaviour, IInteractable
         solved = true;
         ExitPuzzle();
         onSolved?.Invoke();
+    }
+
+    public bool SolvedStatus(){
+        return solved;
+    }
+
+    //returns how many puzzle pieces player has collected
+    public int GetPuzzleCount(){
+        int count = 0;
+        foreach(bool p in GameController.piecesCollected){
+            if(p == true) count++;
+        }
+        return count;
     }
 }

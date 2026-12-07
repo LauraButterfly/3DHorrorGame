@@ -10,6 +10,7 @@ public static class GameController{
     public static bool[] piecesCollected = new bool[3];
     public static List<int> caged = new List<int>();
     public static int currentCharacter = -1;
+    public static int keyCount = 0;
 
     public static int getLives(){
         return lives;
@@ -20,6 +21,7 @@ public static class GameController{
         hasKey1 = false;
         hasKey2 = false;
         hasKey3 = false;
+        keyCount = 0;
         Array.Clear(piecesCollected, 0, piecesCollected.Length);
 
         if (currentCharacter >= 0 && !caged.Contains(currentCharacter)){
@@ -33,6 +35,7 @@ public static class GameController{
         hasKey1 = false;
         hasKey2 = false;
         hasKey3 = false;
+        keyCount = 0;
         caged.Clear();
         Array.Clear(piecesCollected, 0, piecesCollected.Length);
         currentCharacter = -1;
@@ -46,16 +49,21 @@ public static class GameController{
         switch(keyId){
             case 1: 
                 hasKey1 = accquired;
+                keyCount++;
                 break;
             case 2:
                 hasKey2 = accquired;
+                keyCount++;
                 break;
             case 3:
                 hasKey3 = accquired;
+                keyCount++;
                 break;
         }
     }
 
-    
+    public static int GetKeyCount(){
+        return keyCount;
+    }
 
 }
