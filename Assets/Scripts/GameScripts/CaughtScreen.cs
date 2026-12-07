@@ -17,15 +17,15 @@ public class CaughtScreen : MonoBehaviour
         panel.SetActive(true);
         PauseController.SetPause(true);
         if(GameController.getLives() <= 1) buttonText.text = "Restart";
+        if(GameController.getLives() > 1){
+            GameController.loseLife(); //will need ot add more logic behind this later
+        } else {
+            GameController.Restart();
+        }
     }
 
     public void Retry(){
         PauseController.SetPause(false);
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        if(GameController.getLives() >= 1){
-            GameController.loseLife(); //will need ot add more logic behind this later
-        } else {
-            GameController.Restart();
-        }
     }
 }

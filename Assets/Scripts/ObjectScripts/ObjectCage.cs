@@ -6,18 +6,16 @@ public class ObjectCage : MonoBehaviour, IInteractable
 {
     [SerializeField] GameObject prompt;
     [SerializeField] TMP_Text promptText;
-    [SerializeField] GameObject friend1;
-    [SerializeField] GameObject friend2;
-    [SerializeField] GameObject friend3;
+    [SerializeField] GameObject startingFriend;
+    [SerializeField] GameObject[] cagedFriends;
     bool freed;
     
     public bool CanInteract() => !freed;
 
     void Start(){
-        if(GameController.getLives() == 2) friend2.SetActive(true);
-        if(GameController.getLives() <= 1){
-            friend2.SetActive(true);
-            friend3.SetActive(true);
+        startingFriend.SetActive(true);
+        for (int i = 0; i < cagedFriends.Length; i++){
+            cagedFriends[i].SetActive(GameController.caged.Contains(i));
         }
     }
 
