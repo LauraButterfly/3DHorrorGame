@@ -10,11 +10,13 @@ public class PlayerMonsterDetector : MonoBehaviour
     [SerializeField] private PlayerMovement player;
     [SerializeField] private GameObject alertPanel;
     [SerializeField] private TMP_Text alertText;
-    [SerializeField] private float arriveMargin = 1.5f;
+    [SerializeField] private float timeToCatch = 5f;
+
     public UnityEvent onCaught;
 
-    private bool warningActive;
+    private float timeLeft;
     private bool caught;
+    private bool warningActive;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,48 +30,56 @@ public class PlayerMonsterDetector : MonoBehaviour
         if (PauseController.IsGamePaused) return;
 
         RoomZone? playerRoom = roomTracker.CurrentRoom;
-        bool threatened = playerRoom.HasValue && playerRoom.Value == monster.TargetRoom;
+        RoomZone? monsterRoom = roomTracker.GetRoomAt(monster.getMosterLoc());
+        bool threatened = playerRoom.HasValue && monsterRoom.HasValue && playerRoom.Value == monsterRoom.Value;
 
-        Debug.Log($"player: {roomTracker.CurrentRoom}  target: {monster.TargetRoom}");
+        //Debug.Log($"player: {roomTracker.CurrentRoom}  monster: {roomTracker.GetRoomAt(monster.getMosterLoc())}");
 
-        //monster picked different room or player moves
+        //monster and player not in the same room
         if(!threatened){
-            caught = false;
-            if (warningActive) StopWarning();
+            ResetWarning();
             return;
         }
-        
-        if(caught) return;
 
-        if(!warningActive) StartWarning();
-        UpdateWarning();
+        if (caught) return;
+
+        if(!warningActive){
+            StartWarning();
+        }
+
+        Warning();
     }
 
     private void StartWarning(){
         warningActive = true;
+        timeLeft = timeToCatch;
         alertPanel.SetActive(true);
+        monster.MonsterStall(timeToCatch);
     }
 
-    private void StopWarning(){
-        warningActive = false;
-        alertPanel.SetActive(false);
-    }
-
-    private void UpdateWarning(){
-        float dist = roomTracker.DistanceToRoom(monster.TargetRoom, monster.getMosterLoc());
-
-        if (dist <= arriveMargin){
-            if (player.getHiding()){
-                alertText.text = "Stay hidden...";
-            } else {
-                caught = true;
-                StopWarning();
-                onCaught?.Invoke();
-            }
+    private void Warning(){
+        //Hiding stops the countdown, wait out until the monster is no longer in the room
+        if (player.getHiding()){
+            alertText.text = "Stay hidden...";
+            monster.MonsterResume();
             return;
         }
 
-        float eta = (dist - arriveMargin) / Mathf.Max(monster.walkSpeed, 0.1f);
-        alertText.text = $"GO HIDE! {Mathf.CeilToInt(eta)}";
+        timeLeft -= Time.deltaTime;
+        alertText.text = $"GO HIDE! {Mathf.CeilToInt(Mathf.Max(timeLeft, 0f))}";
+
+        if (timeLeft <= 0f){
+            caught = true;
+            alertPanel.SetActive(false);
+            warningActive = false;
+            onCaught?.Invoke();
+        }
+    }
+
+    private void ResetWarning(){
+        timeLeft = timeToCatch;
+        caught = false;
+        alertPanel.SetActive(false);
+        warningActive = false;
     }
 }

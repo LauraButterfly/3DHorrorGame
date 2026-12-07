@@ -167,6 +167,16 @@ public class MonsterMovement : MonoBehaviour
         pauseCoroutine = StartCoroutine(MonsterIdle(duration));
     }
 
+    //melissa added this
+    public void MonsterResume(){
+        if (pauseCoroutine == null) return; 
+
+        StopCoroutine(pauseCoroutine);
+        pauseCoroutine = null;
+        agent.isStopped = false;
+        monsterState = MonsterState.Walk;
+    }
+
     private IEnumerator MonsterIdle(float duration)
     {
         agent.isStopped = true;
