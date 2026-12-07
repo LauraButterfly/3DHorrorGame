@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Cinemachine;
+using System.Collections.Generic;
 // Basic player movement
 // Melissa & laura coded
 
@@ -39,9 +40,19 @@ public class PlayerMovement : MonoBehaviour
         //Cursor.lockState = CursorLockMode.Confined;
         Cursor.visible = true;
         controller = GetComponent<CharacterController>();
-        //pick a random character, hide the others
+        //pick a random character as long as it is not in cage
         if (characters != null && characters.Length > 0){
-            int pick = Random.Range(0, characters.Length);
+            var available = new List<int>();
+            for(int i = 0; i < characters.Length; i++){
+                if(!GameController.caged.Contains(i)) available.Add(i);
+            }
+
+            if(available.Count == 0){
+                for (int i = 0; i < characters.Length; i++) available.Add(i);
+            }
+
+            int pick = available[Random.Range(0, available.Count)];
+            GameController.currentCharacter = pick;
             for (int i = 0; i < characters.Length; i++)
                 characters[i].SetActive(i == pick);
             animator = characters[pick].GetComponent<Animator>();

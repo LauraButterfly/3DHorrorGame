@@ -1,10 +1,15 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
+using System;
 //melissa code
 
 //keep track of lives and keys
 public static class GameController{
     public static int lives = 3;
+    public static bool[] piecesCollected = new bool[3];
+    public static List<int> caged = new List<int>();
+    public static int currentCharacter = -1;
 
     public static int getLives(){
         return lives;
@@ -15,6 +20,12 @@ public static class GameController{
         hasKey1 = false;
         hasKey2 = false;
         hasKey3 = false;
+        Array.Clear(piecesCollected, 0, piecesCollected.Length);
+
+        if (currentCharacter >= 0 && !caged.Contains(currentCharacter)){
+            caged.Add(currentCharacter);
+        }
+        currentCharacter = -1;
     }
 
     public static void Restart(){
@@ -22,6 +33,9 @@ public static class GameController{
         hasKey1 = false;
         hasKey2 = false;
         hasKey3 = false;
+        caged.Clear();
+        Array.Clear(piecesCollected, 0, piecesCollected.Length);
+        currentCharacter = -1;
     }
 
     public static bool hasKey1 {get; private set; } = false;
@@ -42,6 +56,6 @@ public static class GameController{
         }
     }
 
-    public static bool[] piecesCollected = new bool[3];
+    
 
 }
