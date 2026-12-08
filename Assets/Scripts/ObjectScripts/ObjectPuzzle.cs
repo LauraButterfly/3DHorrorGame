@@ -62,7 +62,7 @@ public class ObjectPuzzle : MonoBehaviour, IInteractable
     }
 
     private void PuzzleMode(){
-        Debug.Log("puzzle mode");
+        //Debug.Log("puzzle mode");
         player.SetPuzzleStatus(true);
         PuzzleCam.Priority = 10;
         playerLook.enabled = false;
@@ -76,7 +76,7 @@ public class ObjectPuzzle : MonoBehaviour, IInteractable
     }
 
     private void ExitPuzzle(bool keepCursor = false){
-        Debug.Log("exit puzzle mode");
+        //Debug.Log("exit puzzle mode");
         held = null;
         player.SetPuzzleStatus(false);
         PuzzleCam.Priority = 0;
@@ -120,7 +120,7 @@ public class ObjectPuzzle : MonoBehaviour, IInteractable
 
         Ray ray = Camera.main.ScreenPointToRay(mouse.position.ReadValue());
         if (mouse.leftButton.wasPressedThisFrame && Physics.Raycast(ray, out RaycastHit hit, 10f, pieceLayer)){
-            Debug.Log("click");
+            //Debug.Log("click");
             var piece = hit.collider.GetComponentInParent<ObjectPuzzlePiece>();
             if (piece != null && !piece.placed){
                 held = piece;
