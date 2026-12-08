@@ -9,7 +9,7 @@ public class InteractionDetector : MonoBehaviour
     //when player presses e
     public void OnInteract(InputAction.CallbackContext context){
         if(context.performed){
-            Debug.Log("Interact pressed");
+            //Debug.Log("Interact pressed");
             interactableRange?.Interact();
         }
     }
