@@ -12903,7 +12903,7 @@ MonoBehaviour:
   player: {fileID: 790800318}
   alertPanel: {fileID: 1485443062}
   alertText: {fileID: 949205601}
-  timeToCatch: 5
+  timeToCatch: 7
   extendedTime: 10
   onCaught:
     m_PersistentCalls:
@@ -13319,8 +13319,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0/3
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d03253a9515f3bb4294b98ad2326d40c, type: 2}
+  m_sharedMaterial: {fileID: -5273214148684014090, guid: d03253a9515f3bb4294b98ad2326d40c, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -23224,8 +23224,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0/3
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d03253a9515f3bb4294b98ad2326d40c, type: 2}
+  m_sharedMaterial: {fileID: -5273214148684014090, guid: d03253a9515f3bb4294b98ad2326d40c, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -23935,7 +23935,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.14465404, g: 0.12691343, b: 0.12691343, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
