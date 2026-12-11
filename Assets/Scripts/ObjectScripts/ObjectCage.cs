@@ -1,8 +1,11 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
 //melissa code
 
 //The cage itself is no longer interacted with directly: the player opens its locks (ObjectLock) one key at a time.
-//When the last lock is gone the friends are free and the player wins.
+//When the last lock is gone a short cutscene plays (the door opens), then the player wins.
 public class ObjectCage : MonoBehaviour
 {
     [SerializeField] GameObject startingFriend;
@@ -10,7 +13,19 @@ public class ObjectCage : MonoBehaviour
     [SerializeField] WinningScreen winningScreen;
     [Tooltip("The locks on this cage. Leave empty to use every ObjectLock under the cage.")]
     [SerializeField] ObjectLock[] locks;
+
+    [Header("Ending cutscene")]
+    [Tooltip("The Animator on the cage model (Cage 1).")]
+    [SerializeField] Animator doorAnimator;
+    [Tooltip("The DoorOpen clip from Cage 1.fbx.")]
+    [SerializeField] AnimationClip doorOpenClip;
+    [Tooltip("Optional: a camera looking at the cage. Leave empty to keep the player's camera.")]
+    [SerializeField] Camera cutsceneCamera;
+    [SerializeField] float delayBeforeOpen = 0.5f;
+    [SerializeField] float delayAfterOpen = 1.5f;
+
     bool freed;
+    PlayableGraph doorGraph;
 
     void Start(){
         //old placeholder; the starting friend is now one of the real characters (GameController.startingCaged)
@@ -48,7 +63,50 @@ public class ObjectCage : MonoBehaviour
         freed = true;
         print("friends free!");
 
-        //all locks opened -> player wins
+        //all locks opened -> play the door opening, then the player wins
+        StartCoroutine(OpeningCutscene());
+    }
+
+    IEnumerator OpeningCutscene(){
+        //from now on the monster can't catch the player (PlayerMonsterDetector checks this)
+        GameController.cageOpened = true;
+
+        //freezes the player, the camera look and the monster while the door opens
+        PauseController.SetPause(true);
+        StopPlayerAnimation();
+
+        if (cutsceneCamera != null){
+            var mainCam = Camera.main;
+            if (mainCam != null && mainCam != cutsceneCamera)
+                cutsceneCamera.depth = mainCam.depth + 1;
+            cutsceneCamera.gameObject.SetActive(true);
+        }
+
+        yield return new WaitForSeconds(delayBeforeOpen);
+
+        if (doorAnimator != null && doorOpenClip != null){
+            AnimationPlayableUtilities.PlayClip(doorAnimator, doorOpenClip, out doorGraph);
+            yield return new WaitForSeconds(doorOpenClip.length);
+        } else {
+            Debug.LogWarning("[ObjectCage] Door Animator or Door Open Clip not set, skipping the door animation.", this);
+        }
+
+        yield return new WaitForSeconds(delayAfterOpen);
+
         winningScreen.PlayerWon();
+    }
+
+    //the player's walk animation would keep playing in place while paused
+    void StopPlayerAnimation(){
+        var player = FindAnyObjectByType<PlayerMovement>();
+        if (player == null) return;
+
+        foreach (var animator in player.GetComponentsInChildren<Animator>()){
+            animator.SetFloat("Speed", 0f);
+        }
+    }
+
+    void OnDestroy(){
+        if (doorGraph.IsValid()) doorGraph.Destroy();
     }
 }

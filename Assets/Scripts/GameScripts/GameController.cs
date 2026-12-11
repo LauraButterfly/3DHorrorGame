@@ -14,6 +14,9 @@ public static class GameController{
     public static int startingCaged = -1;
     public static int keyCount = 0;
 
+    //true once the last lock is opened: the ending cutscene plays and the monster can't catch the player anymore
+    public static bool cageOpened = false;
+
     //keys already used on a cage lock
     public static int keysUsed = 0;
 
@@ -37,6 +40,7 @@ public static class GameController{
         hasKey3 = false;
         keyCount = 0;
         keysUsed = 0;
+        cageOpened = false;
         Array.Clear(piecesCollected, 0, piecesCollected.Length);
 
         if (currentCharacter >= 0 && !caged.Contains(currentCharacter)){
@@ -52,6 +56,7 @@ public static class GameController{
         hasKey3 = false;
         keyCount = 0;
         keysUsed = 0;
+        cageOpened = false;
         caged.Clear();
         Array.Clear(piecesCollected, 0, piecesCollected.Length);
         currentCharacter = -1;
@@ -63,18 +68,19 @@ public static class GameController{
     public static bool hasKey3 {get; private set; } = false;
     
     public static void getKey (bool accquired, int keyId){
+        //getting the same key twice (e.g. the safe after the test cheat) shouldn't count it twice
         switch(keyId){
-            case 1: 
+            case 1:
+                if (!hasKey1) keyCount++;
                 hasKey1 = accquired;
-                keyCount++;
                 break;
             case 2:
+                if (!hasKey2) keyCount++;
                 hasKey2 = accquired;
-                keyCount++;
                 break;
             case 3:
+                if (!hasKey3) keyCount++;
                 hasKey3 = accquired;
-                keyCount++;
                 break;
         }
     }
