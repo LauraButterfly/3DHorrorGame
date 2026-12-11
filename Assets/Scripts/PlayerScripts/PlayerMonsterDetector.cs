@@ -28,6 +28,12 @@ public class PlayerMonsterDetector : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //cage is open and the ending plays: the monster can't catch the player anymore
+        if (GameController.cageOpened){
+            ResetWarning();
+            return;
+        }
+
         if (PauseController.IsGamePaused) return;
 
         RoomZone? playerRoom = roomTracker.CurrentRoom;
