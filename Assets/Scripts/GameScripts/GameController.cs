@@ -10,7 +10,21 @@ public static class GameController{
     public static bool[] piecesCollected = new bool[3];
     public static List<int> caged = new List<int>();
     public static int currentCharacter = -1;
+    //character already locked in the cage when a new game starts (not playable), -1 = not picked yet
+    public static int startingCaged = -1;
     public static int keyCount = 0;
+
+    //keys already used on a cage lock
+    public static int keysUsed = 0;
+
+    public static bool HasUnusedKey() => keyCount > keysUsed;
+
+    //uses up one key, returns false if the player has none left
+    public static bool UseKey(){
+        if (!HasUnusedKey()) return false;
+        keysUsed++;
+        return true;
+    }
 
     public static int getLives(){
         return lives;
@@ -22,6 +36,7 @@ public static class GameController{
         hasKey2 = false;
         hasKey3 = false;
         keyCount = 0;
+        keysUsed = 0;
         Array.Clear(piecesCollected, 0, piecesCollected.Length);
 
         if (currentCharacter >= 0 && !caged.Contains(currentCharacter)){
@@ -36,9 +51,11 @@ public static class GameController{
         hasKey2 = false;
         hasKey3 = false;
         keyCount = 0;
+        keysUsed = 0;
         caged.Clear();
         Array.Clear(piecesCollected, 0, piecesCollected.Length);
         currentCharacter = -1;
+        startingCaged = -1;
     }
 
     public static bool hasKey1 {get; private set; } = false;

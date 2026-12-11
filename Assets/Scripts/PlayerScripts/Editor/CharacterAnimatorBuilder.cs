@@ -10,7 +10,7 @@ using UnityEngine;
 public static class CharacterAnimatorBuilder
 {
     const string Folder = "Assets/Characters/Animation";
-    static readonly string[] Characters = { "HelloKitty", "Pochacco" };
+    static readonly string[] Characters = { "HelloKitty", "Pochacco", "Chococat", "Pompompurin" };
 
     // Speeds (m/s) at which each clip's feet match the ground without sliding
     const float WalkSpeed = 2f;   // matches PlayerMovement.speed

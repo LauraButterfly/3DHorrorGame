@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 using Unity.Cinemachine;
 using System.Collections.Generic;
 // Basic player movement
-// Melissa & laura coded
+// Melissa & Laura coded
 
 
 public class PlayerMovement : MonoBehaviour
@@ -21,7 +21,7 @@ public class PlayerMovement : MonoBehaviour
     public CharacterController controller;
     [SerializeField] private CinemachineInputAxisController[] lookController;
     public Transform cameraTransform;
-    [SerializeField] private GameObject[] characters; // drag HelloKitty + Pochacco in here
+    [SerializeField] private GameObject[] characters; // drag HelloKitty, Pochacco, Chococat, Pompompurin in here (same order as the cage)
     private Animator animator;
     private Vector2 moveInput;
     [SerializeField] private PlayerStamina stamina;
@@ -42,13 +42,18 @@ public class PlayerMovement : MonoBehaviour
         controller = GetComponent<CharacterController>();
         //pick a random character as long as it is not in cage
         if (characters != null && characters.Length > 0){
+            //at the start of a new game one random character is already locked in the cage
+            if (GameController.startingCaged < 0 && characters.Length > 1)
+                GameController.startingCaged = Random.Range(0, characters.Length);
+
             var available = new List<int>();
             for(int i = 0; i < characters.Length; i++){
-                if(!GameController.caged.Contains(i)) available.Add(i);
+                if(i != GameController.startingCaged && !GameController.caged.Contains(i)) available.Add(i);
             }
 
             if(available.Count == 0){
-                for (int i = 0; i < characters.Length; i++) available.Add(i);
+                for (int i = 0; i < characters.Length; i++)
+                    if (i != GameController.startingCaged) available.Add(i);
             }
 
             int pick = available[Random.Range(0, available.Count)];
