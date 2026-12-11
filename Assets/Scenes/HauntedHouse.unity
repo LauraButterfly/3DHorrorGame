@@ -24776,6 +24776,7 @@ MonoBehaviour:
   cagedFriends:
   - {fileID: 97252890}
   - {fileID: 1914284259}
+  winningScreen: {fileID: 1130913364}
 --- !u!65 &1512166529
 BoxCollider:
   m_ObjectHideFlags: 0

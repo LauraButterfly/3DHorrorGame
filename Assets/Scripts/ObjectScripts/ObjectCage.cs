@@ -8,6 +8,7 @@ public class ObjectCage : MonoBehaviour, IInteractable
     [SerializeField] TMP_Text promptText;
     [SerializeField] GameObject startingFriend;
     [SerializeField] GameObject[] cagedFriends;
+    [SerializeField] WinningScreen winningScreen;
     bool freed;
     
     public bool CanInteract() => !freed;
@@ -37,5 +38,8 @@ public class ObjectCage : MonoBehaviour, IInteractable
 
         freed = true;
         print("friends free!");
+
+        //all keys used and cage unlocked -> player wins
+        winningScreen.PlayerWon();
     }
 }
