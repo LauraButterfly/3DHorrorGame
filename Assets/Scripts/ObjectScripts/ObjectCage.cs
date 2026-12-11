@@ -75,12 +75,7 @@ public class ObjectCage : MonoBehaviour
         PauseController.SetPause(true);
         StopPlayerAnimation();
 
-        if (cutsceneCamera != null){
-            var mainCam = Camera.main;
-            if (mainCam != null && mainCam != cutsceneCamera)
-                cutsceneCamera.depth = mainCam.depth + 1;
-            cutsceneCamera.gameObject.SetActive(true);
-        }
+        ShowCutsceneCamera();
 
         yield return new WaitForSeconds(delayBeforeOpen);
 
@@ -96,8 +91,32 @@ public class ObjectCage : MonoBehaviour
         winningScreen.PlayerWon();
     }
 
+    //switches to the camera looking at the cage (used by the winning and the losing cutscene)
+    public void ShowCutsceneCamera(){
+        if (cutsceneCamera == null) return;
+
+        var mainCam = Camera.main;
+        if (mainCam != null && mainCam != cutsceneCamera)
+            cutsceneCamera.depth = mainCam.depth + 1;
+        cutsceneCamera.gameObject.SetActive(true);
+    }
+
+    //losing cutscene: every character ends up in the cage, including the one the player was just playing
+    public void ShowAllCaged(){
+        for (int i = 0; i < cagedFriends.Length; i++){
+            if (cagedFriends[i] == null) continue;
+            cagedFriends[i].SetActive(true);
+
+            var animator = cagedFriends[i].GetComponent<Animator>();
+            if (animator != null){
+                animator.SetFloat("Speed", 0f);
+                animator.SetBool("Grounded", true);
+            }
+        }
+    }
+
     //the player's walk animation would keep playing in place while paused
-    void StopPlayerAnimation(){
+    public void StopPlayerAnimation(){
         var player = FindAnyObjectByType<PlayerMovement>();
         if (player == null) return;
 
