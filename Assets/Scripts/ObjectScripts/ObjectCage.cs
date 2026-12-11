@@ -1,17 +1,16 @@
 using UnityEngine;
-using TMPro;
 //melissa code
 
-public class ObjectCage : MonoBehaviour, IInteractable
+//The cage itself is no longer interacted with directly: the player opens its locks (ObjectLock) one key at a time.
+//When the last lock is gone the friends are free and the player wins.
+public class ObjectCage : MonoBehaviour
 {
-    [SerializeField] GameObject prompt;
-    [SerializeField] TMP_Text promptText;
     [SerializeField] GameObject startingFriend;
     [SerializeField] GameObject[] cagedFriends;
     [SerializeField] WinningScreen winningScreen;
+    [Tooltip("The locks on this cage. Leave empty to use every ObjectLock under the cage.")]
+    [SerializeField] ObjectLock[] locks;
     bool freed;
-    
-    public bool CanInteract() => !freed;
 
     void Start(){
         //old placeholder; the starting friend is now one of the real characters (GameController.startingCaged)
@@ -28,28 +27,28 @@ public class ObjectCage : MonoBehaviour, IInteractable
                 animator.SetBool("Grounded", true);
             }
         }
+
+        if (locks == null || locks.Length == 0)
+            locks = GetComponentsInChildren<ObjectLock>(true);
+
+        if (locks.Length == 0)
+            Debug.LogWarning("[ObjectCage] No locks assigned, the cage can never be opened.", this);
+
+        foreach (var l in locks)
+            if (l != null) l.SetCage(this);
     }
 
-    bool HasAllKeys() =>
-        GameController.hasKey1 && GameController.hasKey2 && GameController.hasKey3;
+    //called by a lock when a key is used on it
+    public void LockOpened(){
+        if (freed) return;
 
-    public void SetPromptVisible(bool visible)
-    {
-        if (prompt == null) return;
-        prompt.SetActive(visible);
-
-        if (visible)
-            promptText.text = HasAllKeys() ? "Unlock (Hold E)" : "Locked";
-    }
-
-    public void Interact()
-    {
-        if (!HasAllKeys()) return;
+        foreach (var l in locks)
+            if (l != null && !l.IsOpen) return;
 
         freed = true;
         print("friends free!");
 
-        //all keys used and cage unlocked -> player wins
+        //all locks opened -> player wins
         winningScreen.PlayerWon();
     }
 }
