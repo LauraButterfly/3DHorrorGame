@@ -7,9 +7,11 @@ public class ObjectLock : MonoBehaviour, IInteractable
 {
     [SerializeField] GameObject prompt;
     [SerializeField] TMP_Text promptText;
+    [SerializeField] private NPC npc;
 
     ObjectCage cage;
     bool opened;
+    
 
     public bool IsOpen => opened;
 
@@ -29,7 +31,11 @@ public class ObjectLock : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        if (!CanInteract() || !GameController.UseKey()) return;
+        if(npc.IsDialougeActive) {npc.Interact(); return;}
+        if (!CanInteract() || !GameController.UseKey()){
+            npc.Interact();
+            return;
+        }
 
         opened = true;
         SetPromptVisible(false);

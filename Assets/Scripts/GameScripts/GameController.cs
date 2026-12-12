@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using System;
-//melissa code
+//melissa and laura code
 
 //keep track of lives and keys
 public static class GameController{
@@ -13,6 +13,10 @@ public static class GameController{
     //character already locked in the cage when a new game starts (not playable), -1 = not picked yet
     public static int startingCaged = -1;
     public static int keyCount = 0;
+
+    //for NPC dialouge
+    public static bool talkedInitial = false;
+    public static string startingFriendName = "";
 
     //true once the last lock is opened: the ending cutscene plays and the monster can't catch the player anymore
     public static bool cageOpened = false;
@@ -57,6 +61,7 @@ public static class GameController{
         keyCount = 0;
         keysUsed = 0;
         cageOpened = false;
+        talkedInitial = false;
         caged.Clear();
         Array.Clear(piecesCollected, 0, piecesCollected.Length);
         currentCharacter = -1;
@@ -88,5 +93,4 @@ public static class GameController{
     public static int GetKeyCount(){
         return keyCount;
     }
-
 }
