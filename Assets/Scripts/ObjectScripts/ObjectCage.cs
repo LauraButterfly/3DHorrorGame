@@ -30,6 +30,10 @@ public class ObjectCage : MonoBehaviour
     void Start(){
         //old placeholder; the starting friend is now one of the real characters (GameController.startingCaged)
         if (startingFriend != null) startingFriend.SetActive(false);
+        if (GameController.startingCaged >= 0 && GameController.startingCaged < cagedFriends.Length){
+            GameController.startingFriendName = cagedFriends[GameController.startingCaged].name;
+            //Debug.Log(GameController.startingFriendName);
+        }
 
         for (int i = 0; i < cagedFriends.Length; i++){
             bool inCage = i == GameController.startingCaged || GameController.caged.Contains(i);

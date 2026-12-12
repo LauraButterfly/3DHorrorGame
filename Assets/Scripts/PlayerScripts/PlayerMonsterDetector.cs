@@ -61,7 +61,7 @@ public class PlayerMonsterDetector : MonoBehaviour
         warningActive = true;
         timeLeft = roomTracker.GetRoomAt(monster.getMosterLoc()) == RoomZone.Hallway ? extendedTime : timeToCatch;
         alertPanel.SetActive(true);
-        monster.MonsterStall(timeToCatch);
+        monster.MonsterStall(timeLeft);
     }
 
     private void Warning(){

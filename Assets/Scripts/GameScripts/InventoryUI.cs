@@ -13,11 +13,16 @@ public class InventoryUI : MonoBehaviour
     void Start()
     {
         puzzlePanel.SetActive(false);
+        keyPanel.SetActive(false);
     }
 
     // Update is called once per frame
     void Update()
     {
+        if(GameController.talkedInitial){ 
+            keyPanel.SetActive(true); 
+        }
+
         keyText.text = $"{GameController.GetKeyCount()}/3";
 
         if(Puzzle.GetPuzzleCount() >= 1 && !Puzzle.SolvedStatus()){
@@ -27,5 +32,4 @@ public class InventoryUI : MonoBehaviour
             puzzlePanel.SetActive(false);
         }
     }
-
 }

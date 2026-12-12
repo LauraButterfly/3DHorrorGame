@@ -35,6 +35,7 @@ public class PlayerStamina : MonoBehaviour
 
 
     void Update(){
+
         if(player.getSprinting() && hasStamina){
             Sprint();
         } else {
@@ -53,6 +54,9 @@ public class PlayerStamina : MonoBehaviour
     //adjust the slider when sprinting
     private void Sprint(){
         //stop regen
+        if (player.getHiding() || PauseController.IsGamePaused || player.GetPuzzleStatus()){
+            return;
+        }
         if(regenCoroutine != null){
             StopCoroutine(regenCoroutine);
             regenCoroutine = null;
@@ -72,6 +76,9 @@ public class PlayerStamina : MonoBehaviour
 
     //jumping instant uses stamina
     public void Jump(){
+        if (player.getHiding() || PauseController.IsGamePaused || player.GetPuzzleStatus()){
+            return;
+        }
         if(regenCoroutine != null){
             StopCoroutine(regenCoroutine);
             regenCoroutine = null;

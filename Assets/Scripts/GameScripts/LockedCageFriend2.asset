@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5233e66679e7bf049bae188baee055a6, type: 3}
+  m_Name: LockedCageFriend2
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialouge
+  npcName: Friends
+  dialougeLines:
+  - Help! This freak show is collecting us!
+  - Look for those keys again! Save us!
+  typingSpeed: 0.02
+  voiceSound: {fileID: 0}
+  voicePitch: 1
+  autoProgressLines: 0101
+  endDialougeLines: 0001
+  autoProgressDelay: 1.5
+  choices:
+  - dialougeIndex: 0
+    choices:
+    - I can help!
+    nextDialougeIndexes: 01000000
