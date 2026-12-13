@@ -16,7 +16,7 @@ public class PlayerRoomTracker : MonoBehaviour
         RoomZone? found = GetRoomAt(transform.position);
         if (found != CurrentRoom)   {
             CurrentRoom = found;
-            Debug.Log("Player room: " + (found.HasValue ? found.Value.ToString() : "none"));
+            //Debug.Log("Player room: " + (found.HasValue ? found.Value.ToString() : "none"));
         }
     }
 

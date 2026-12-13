@@ -7,7 +7,7 @@ using System;
 //keep track of lives and keys
 public static class GameController{
     public static int lives = 3;
-    public static bool[] piecesCollected = new bool[3];
+    public static bool[] piecesCollected = new bool[10];
     public static List<int> caged = new List<int>();
     public static int currentCharacter = -1;
     //character already locked in the cage when a new game starts (not playable), -1 = not picked yet

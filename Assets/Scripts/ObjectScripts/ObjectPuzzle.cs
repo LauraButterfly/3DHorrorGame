@@ -22,7 +22,10 @@ public class ObjectPuzzle : MonoBehaviour, IInteractable
     private bool solved;
 
 
-    public void SetPromptVisible(bool visible) => prompt.SetActive(visible);
+    public void SetPromptVisible(bool visible){
+        if (visible && (player.GetPuzzleStatus() || solved)) visible = false;
+        prompt.SetActive(visible);
+    }
 
     private void Awake(){
         if(player == null){
@@ -53,7 +56,7 @@ public class ObjectPuzzle : MonoBehaviour, IInteractable
     }
 
     public bool CanInteract(){
-          return !PauseController.IsGamePaused && !solved;
+        return !PauseController.IsGamePaused && !solved;
     }
 
     void LateUpdate(){
@@ -138,6 +141,7 @@ public class ObjectPuzzle : MonoBehaviour, IInteractable
         {
             if (Vector3.Distance(held.transform.position, held.slot.position) <= snapDistance)
             {
+                //Debug.Log($"Placed {held.name} (id {held.id})");
                 held.transform.position = held.slot.position;
                 held.placed = true;
                 CheckSolved();
