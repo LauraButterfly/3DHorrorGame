@@ -12,6 +12,12 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: c96f9bd6f2fa6ae489473959f15478bb
   - enabled: 1
+    path: Assets/Scenes/Intro/Scene1.unity
+    guid: 28ebe752a28f048fca1b5f6b9f928a3e
+  - enabled: 1
+    path: Assets/Scenes/Intro/Scene2.unity
+    guid: c57044da76de74a5eb5fc2ab87dc6ef7
+  - enabled: 1
     path: Assets/Scenes/HauntedHouse.unity
     guid: 38cb81535372a29499bf25b049c9fd96
   m_configObjects:

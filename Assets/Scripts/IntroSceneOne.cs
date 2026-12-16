@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class IntroSceneOne : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class IntroSceneOne : MonoBehaviour
     [SerializeField] private Transform cameraEnd;
 
     [SerializeField] private TMP_Text introText;
+    [SerializeField] public string text;
+    [SerializeField] public string nextScene;
 
     [SerializeField] private float moveDuration = 3f;
     [SerializeField] private float holdDuration = 2f;
@@ -49,11 +52,10 @@ public class IntroSceneOne : MonoBehaviour
             yield return null;
         }
 
-        introText.text = "SAVE ME!!!";
+        introText.text = text;
 
         yield return new WaitForSeconds(holdDuration);
 
-        // later:
-        // go to the next intro shot
+        SceneManager.LoadScene(nextScene);
     }
 }
