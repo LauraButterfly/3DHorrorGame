@@ -6990,7 +6990,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbcc40c3d0aca9b4288fd3d3d93aeea3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  keyId: 1
+  keyId: 2
   prompt: {fileID: 1538856670}
 --- !u!65 &330290433
 BoxCollider:
