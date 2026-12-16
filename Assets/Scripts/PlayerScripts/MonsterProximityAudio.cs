@@ -60,7 +60,8 @@ public class MonsterProximityAudio : MonoBehaviour
                 distance
             );
 
-            targetVolume = proximity * maxVolume;
+            // SFX slider / mute toggle from the main menu settings
+            targetVolume = proximity * maxVolume * SfxSettings.EffectiveVolume;
         }
 
         heartbeatSource.volume = Mathf.MoveTowards(

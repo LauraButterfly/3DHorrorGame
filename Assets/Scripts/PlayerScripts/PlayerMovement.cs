@@ -10,7 +10,7 @@ public class PlayerMovement : MonoBehaviour
 {
     public float speed = 2f;
     public float rotationSpeed = 10f;
-    public float jumpPower = 2f;
+    public float jumpPower = 0.8f; // jump height in meters
     public float gravity = -20f;
     public float sprintSpeed = 4f;
     public float sprintTiming = .3f;
@@ -113,7 +113,12 @@ public class PlayerMovement : MonoBehaviour
 
 
         velocity.y = verticalVelocity;
-        controller.Move(velocity * Time.deltaTime);
+        CollisionFlags hits = controller.Move(velocity * Time.deltaTime);
+
+        //head hit the ceiling: start falling right away instead of sticking to it
+        if((hits & CollisionFlags.Above) != 0 && verticalVelocity > 0f){
+            verticalVelocity = 0f;
+        }
 
 
         //tell the animator how fast we move and if we're on the ground
