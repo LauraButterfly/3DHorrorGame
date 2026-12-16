@@ -14755,7 +14755,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   speed: 2
   rotationSpeed: 10
-  jumpPower: 2
+  jumpPower: 1.2
   gravity: -20
   sprintSpeed: 4
   sprintTiming: 0.3
