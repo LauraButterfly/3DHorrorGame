@@ -20,6 +20,6 @@ public class ItemGotScreen : MonoBehaviour
     }
 
     public void GiveKey2(){
-        GameController.getKey(true, 2);
+        GameController.getKey(true, 3);
     }
 }
