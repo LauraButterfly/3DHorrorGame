@@ -10166,7 +10166,7 @@ MonoBehaviour:
   introText: {fileID: 1748653045}
   text: Find All 3 Keys
   nextScene: Scene5
-  moveDuration: 1
+  moveDuration: 0.75
   holdDuration: 1
 --- !u!1 &766656512
 GameObject:
@@ -17196,7 +17196,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1399955713}
   - component: {fileID: 1399955712}
-  - component: {fileID: 1399955711}
   - component: {fileID: 1399955714}
   - component: {fileID: 1399955715}
   m_Layer: 0
@@ -17206,14 +17205,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &1399955711
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1399955710}
-  m_Enabled: 1
 --- !u!20 &1399955712
 Camera:
   m_ObjectHideFlags: 0
