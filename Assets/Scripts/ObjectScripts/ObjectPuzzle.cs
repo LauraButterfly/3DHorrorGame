@@ -39,11 +39,13 @@ public class ObjectPuzzle : MonoBehaviour, IInteractable
                 continue;
             }
             if (p.id < 0 || p.id >= GameController.piecesCollected.Length){
-                //Debug.LogError($"{p.name} has id {p.id}, outside the array");
+                Debug.LogError($"{p.name} has id {p.id}, outside the array");
                 continue;
             }
             p.gameObject.SetActive(GameController.piecesCollected[p.id] || p.placed);
         }
+
+        foreach (var p in pieces) if (p != null) p.placed = false;
     }
 
     public void Interact(){
@@ -141,7 +143,13 @@ public class ObjectPuzzle : MonoBehaviour, IInteractable
         {
             if (Vector3.Distance(held.transform.position, held.slot.position) <= snapDistance)
             {
-                //Debug.Log($"Placed {held.name} (id {held.id})");
+                Debug.Log($"Placed {held.name} (id {held.id})");
+                foreach (var other in pieces)
+                    if (other != held && other.placed && other.slot == held.slot){
+                        held = null;
+                        return;
+                    }
+
                 held.transform.position = held.slot.position;
                 held.placed = true;
                 CheckSolved();
