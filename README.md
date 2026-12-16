@@ -12,13 +12,13 @@ Sweet Little Nightware is a horror game where you solve puzzles to save your fri
 
 ### Team Member Contribution
 
-Laura: Creating, rigging and animating the Sanrio characters. Making the Main Menu and the majority of the UI in the game. Implemented game end mechanics and cutscenes.
+Laura: Creating, rigging and animating the Sanrio characters. Added the Main Menu with a settings menu and volume sliders and updated the majority of the UI in the game itself. Added a winning and losing screen with small cutscenes. Made the cage and lock model and the cage door animation. 
 
 Melissa: Developing character movements/controls such as moving, idle, hiding, sprinting, and interacting with objects. Created a puzzle-solving minigame. Added interactive conversation with caged characters. Implemented a pause system, retries and losing lives, and monster detection of the player.
 
 Matt: Designing the haunted house, which includes building the foundation, adding furniture, and adding character to our environment. Adding background music and sound effects.
 
-Bella: Implementing monster movement, which moves through different states and  grows more scary/challenging as the player progresses in the game. Added animations for the monster. Implemented a safe code minigame and key in painting minigame.
+Bella: Implementing monster movement, which moves through different states and  grows more scary/challenging as the player progresses in the game. Added animations for the monster. Implemented a safe code minigame and key in painting minigame. Added an intro scene.
 
 
 ### Gameplay Demo Video
