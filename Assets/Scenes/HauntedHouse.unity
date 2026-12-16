@@ -10605,6 +10605,7 @@ GameObject:
   m_Component:
   - component: {fileID: 583297737}
   - component: {fileID: 583297738}
+  - component: {fileID: 583297739}
   m_Layer: 0
   m_Name: PlayerCaughtAudio
   m_TagString: Untagged
@@ -10724,6 +10725,18 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &583297739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 583297736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3975736fcef885145922ca863fa6837a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SfxAudioSource
 --- !u!1 &591028588
 GameObject:
   m_ObjectHideFlags: 0
@@ -32172,7 +32185,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 95a72a619fe8c2544b861145eaa9914a, type: 3}
+  m_Resource: {fileID: 8300000, guid: d57124a6572937d4f9648f8c436eef42, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1

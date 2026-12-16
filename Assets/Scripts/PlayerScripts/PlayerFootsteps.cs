@@ -71,7 +71,12 @@ public class PlayerFootsteps : MonoBehaviour
         if (footstepSounds == null || footstepSounds.Length == 0)
             return;
 
+        // SFX slider / mute toggle from the main menu settings
+        float sfxVolume = SfxSettings.EffectiveVolume;
+        if (sfxVolume <= 0f)
+            return;
+
         int index = Random.Range(0, footstepSounds.Length);
-        audioSource.PlayOneShot(footstepSounds[index], volume);
+        audioSource.PlayOneShot(footstepSounds[index], volume * sfxVolume);
     }
 }
