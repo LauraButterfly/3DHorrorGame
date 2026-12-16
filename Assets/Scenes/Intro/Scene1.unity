@@ -10063,8 +10063,8 @@ MonoBehaviour:
   introText: {fileID: 1748653045}
   text: Save Me!!!
   nextScene: Scene2
-  moveDuration: 3
-  holdDuration: 2
+  moveDuration: 1
+  holdDuration: 0.75
 --- !u!114 &754768129
 MonoBehaviour:
   m_ObjectHideFlags: 0
