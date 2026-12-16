@@ -8,7 +8,7 @@ public class MainMenu : MonoBehaviour
 
     public void PlayGame()
     {
-        SceneManager.LoadScene("HauntedHouse");
+        SceneManager.LoadScene("Scene1");
     }
 
     public void OpenSettings()
