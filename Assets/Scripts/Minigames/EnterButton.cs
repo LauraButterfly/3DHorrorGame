@@ -15,11 +15,8 @@ public class EnterButton : MonoBehaviour
     {
         if (codeDisplay.text == answer)
         {
-            Debug.Log("Moving object: " + key.gameObject.name);
-            Debug.Log("Before: " + key.transform.position);
             codeDisplay.text = "UNLOCK";
             key.transform.position = SpawnLoc;
-            Debug.Log("After: " + key.transform.position);
 
             safe.solved = true;
         }
