@@ -20,6 +20,9 @@ Matt: Designing the haunted house, which includes building the foundation, addin
 
 Bella: Implementing monster movement, which moves through different states and  grows more scary/challenging as the player progresses in the game. Added animations for the monster. Implemented a safe code minigame and key in painting minigame. Added an intro scene.
 
+### Game Link
+https://meltan723.itch.io/sweet-little-nightmare
+password: sln
 
 ### Gameplay Demo Video
 https://youtu.be/BWhnBC6vJIA
